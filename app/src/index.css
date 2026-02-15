@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 14% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 15%;
+    --primary: 0 76% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 98%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 43 74% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 0 76% 57%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 14% 15%;
+    --sidebar-primary: 0 76% 57%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 98%;
+    --sidebar-accent-foreground: 220 14% 15%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 0 76% 57%;
+    
+    /* PISARTE Brand Variables */
+    --pisarte-red: #E53E3E;
+    --pisarte-red-dark: #C53030;
+    --pisarte-red-light: #FC8181;
+    --pisarte-black: #1A202C;
+    --pisarte-black-light: #2D3748;
+    --pisarte-gold: #D69E2E;
+    --pisarte-gold-light: #ECC94B;
+    --pisarte-gold-dark: #B7791F;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* PISARTE Button Styles */
+  .btn-pisarte {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 ease-pisarte;
+  }
+  
+  .btn-pisarte-primary {
+    @apply btn-pisarte bg-pisarte-red text-white hover:bg-pisarte-red-dark hover:shadow-pisarte-hover active:scale-[0.98];
+  }
+  
+  .btn-pisarte-secondary {
+    @apply btn-pisarte bg-pisarte-black text-white hover:bg-pisarte-black-light active:scale-[0.98];
+  }
+  
+  .btn-pisarte-outline {
+    @apply btn-pisarte border-2 border-pisarte-black text-pisarte-black hover:bg-pisarte-black hover:text-white active:scale-[0.98];
+  }
+  
+  .btn-pisarte-gold {
+    @apply btn-pisarte bg-pisarte-gold text-white hover:bg-pisarte-gold-dark active:scale-[0.98];
+  }
+  
+  /* Glassmorphism Header */
+  .header-glass {
+    @apply backdrop-blur-md bg-white/90 border-b border-gray-100;
+  }
+  
+  /* Product Card */
+  .product-card {
+    @apply group relative bg-white rounded-xl overflow-hidden transition-all duration-300 hover:shadow-pisarte-lg;
+  }
+  
+  .product-card-image {
+    @apply relative overflow-hidden aspect-[4/5];
+  }
+  
+  .product-card-image img {
+    @apply w-full h-full object-cover transition-transform duration-500 group-hover:scale-105;
+  }
+  
+  /* Badge Styles */
+  .badge-pisarte {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-new {
+    @apply badge-pisarte bg-pisarte-red text-white;
+  }
+  
+  .badge-sale {
+    @apply badge-pisarte bg-pisarte-gold text-white;
+  }
+  
+  .badge-bestseller {
+    @apply badge-pisarte bg-pisarte-black text-white;
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+  
+  .container-pisarte {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Mega Menu */
+  .mega-menu {
+    @apply absolute top-full left-0 w-full bg-white shadow-pisarte-lg border-t border-gray-100 opacity-0 invisible transition-all duration-300;
+  }
+  
+  .mega-menu.active {
+    @apply opacity-100 visible;
+  }
+  
+  /* Form Inputs */
+  .input-pisarte {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-pisarte-red focus:ring-2 focus:ring-pisarte-red/20 transition-all duration-200 outline-none;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-overlay {
+    background: linear-gradient(to top, rgba(26, 32, 44, 0.8) 0%, rgba(26, 32, 44, 0.4) 50%, transparent 100%);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, var(--pisarte-gold) 0%, var(--pisarte-gold-light) 50%, var(--pisarte-gold) 100%);
+  }
+}
